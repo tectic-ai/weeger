@@ -1,6 +1,6 @@
 <h1>
   <picture>
-    <source media="(max-width: 600px)" srcset="docs/media/weeger-compact.svg">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/tectic-ai/weeger/main/docs/media/weeger-compact.svg">
     <img alt="weeger: Human corrections become lessons a human approves. Part of the tectic suite." width="100%" src="docs/media/weeger-social.svg">
   </picture>
 </h1>
@@ -34,6 +34,8 @@ cargo run --example feedback
 cargo run --example suite
 ```
 
+To use it in your own project, run `cargo add weeger`.
+
 The agent in both examples is a hard-coded stand-in. They show the mechanism, not a measured improvement in a real model.
 
 ## One suite, three parts
@@ -64,7 +66,7 @@ The implementation is in the [reede](https://crates.io/crates/reede) crate, so a
 
 ## Status
 
-weeger 0.1.0 is a first release on top of Reede 0.9, and the API can change. Before you build on it:
+weeger 0.1.0 is on [crates.io](https://crates.io/crates/weeger). It is a first release on top of Reede 0.9, and the API can change. Before you build on it:
 
 - **Stores are in-memory.** For anything that must outlive the process, implement the store traits (`SignalStore`, `JudgementStore`, `GoldenStore`, `ConsumerStore`) for your database.
 - **You connect the model.** weeger hands you approved lessons; putting them in the prompt is your code.
