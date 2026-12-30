@@ -22,6 +22,7 @@ jobs:
           components: clippy, rustfmt
       - run: cargo fmt -- --check
       - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
       - run: cargo doc --locked --no-deps
         env:
           RUSTDOCFLAGS: -D warnings

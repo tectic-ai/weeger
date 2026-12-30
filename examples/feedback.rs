@@ -19,6 +19,7 @@
 //! nothing survives the process. No network, no files.
 
 use async_trait::async_trait;
+use reede::error::ReedeError;
 use std::process::exit;
 use uuid::Uuid;
 use weeger::consumer::{
@@ -27,7 +28,6 @@ use weeger::consumer::{
 use weeger::correction::{
     correction_signals_with_context, sectioned_diff, CorrectionSignalContext,
 };
-use weeger::error::ReedeError;
 use weeger::golden::{
     evaluate_promotion, CandidateRunner, EvalHarness, GoldenCase, GoldenStore, InMemoryGoldenStore,
     PromoteVerdict,

@@ -761,9 +761,9 @@ dependencies = [
 
 [[package]]
 name = "reede"
-version = "0.9.1"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e3b763900e69e4532ed5692ffdd23697c74d139bd46617e778fefe2f1726fdc"
+checksum = "81fc1343152bd32cdedb444e001b455b2e814f1da28df2ea9a9f9a56e3cc8e1d"
 dependencies = [
  "async-trait",
  "base64",
@@ -1344,15 +1344,19 @@ dependencies = [
 
 [[package]]
 name = "weeger"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "chrono",
+ "hex",
  "reede",
  "serde",
  "serde_json",
+ "sha2",
  "takeln",
+ "thiserror",
  "tokio",
+ "tracing",
  "uuid",
 ]
 

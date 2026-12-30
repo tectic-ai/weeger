@@ -48,7 +48,7 @@ The agent in both examples is a hard-coded stand-in. They show the mechanism, no
 
 A run goes through them in that order: takeln pauses it for a person, Reede refuses it or signs a receipt for it, and weeger ties the person's correction to that same receipt. [One runnable example](https://github.com/tectic-ai/weeger/blob/main/examples/suite.rs) shows all three on a single reply.
 
-Use one part or all of them. takeln and Reede do not depend on each other. weeger is the feedback part of the Reede crate under its own name, so installing weeger installs Reede. All three are Rust and Apache-2.0. The names are Plattdeutsch, because the suite is built in Hamburg.
+Use one part or all of them. takeln and Reede do not depend on each other. weeger builds on Reede, so installing weeger installs Reede; Reede does not depend on weeger. All three are Rust and Apache-2.0. The names are Plattdeutsch, because the suite is built in Hamburg.
 
 ## How the loop works
 
@@ -60,13 +60,13 @@ Use one part or all of them. takeln and Reede do not depend on each other. weege
 | Check | corrected drafts are replayed with and without the lesson | `golden` |
 | Approve | applying a lesson is refused until a named person approves it | `consumer` |
 
-## Where the code lives
+## How it fits with Reede
 
-The implementation is in the [reede](https://crates.io/crates/reede) crate, so a signal and the receipt of the run it judges share one identity. This crate re-exports those modules and adds no behaviour: `weeger::signal::Signal` is `reede::signal::Signal`. Report feedback bugs here or in Reede; both reach the same people.
+weeger uses Reede's error type, governed gateway and receipts, so a signal and the receipt of the run it judges share one identity. Up to 0.1 the code lived inside the `reede` crate; from 0.2 it lives here. If you imported `reede::signal` or another feedback module, change `reede::` to `weeger::`.
 
 ## Status
 
-weeger 0.1.0 is on [crates.io](https://crates.io/crates/weeger). It is a first release on top of Reede 0.9, and the API can change. Before you build on it:
+weeger is on [crates.io](https://crates.io/crates/weeger). It is early, and the API can change between minor versions. Before you build on it:
 
 - **Stores are in-memory.** For anything that must outlive the process, implement the store traits (`SignalStore`, `JudgementStore`, `GoldenStore`, `ConsumerStore`) for your database.
 - **You connect the model.** weeger hands you approved lessons; putting them in the prompt is your code.
